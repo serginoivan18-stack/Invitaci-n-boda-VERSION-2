@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación Lizbeth & Sergio</title>
+    <!-- Tipografía -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper@10/swiper-bundle.min.css" />
+    <style>
+    :root{
+      --verde:#355e3b;
+      --dorado:#d4af37;
+      --fondo-blanco: rgba(255,255,255,0.88);
+      --base-size: 25px;
+      --card-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    html{scroll-behavior:smooth;}
+    body {
+      font-family: 'Alex Brush', cursive;
+      font-size: var(--base-size);
+      line-height: 1.5;
+      margin: 0;
+      color: #333;
+      background: url('https://www.toptal.com/designers/subtlepatterns/uploads/marble.png') center/cover fixed no-repeat;
+      overflow-x: hidden;
+    }
+    /* Reveal default */
+    .reveal { opacity: 0; transform: translateY(22px); will-change: transform, opacity; }
+    .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity .9s cubic-bezier(.2,.9,.2,1), transform .9s cubic-bezier(.2,.9,.2,1); }
+    /* Header */
+    header { text-align: center; padding: 3rem 1rem 2.2rem; background: var(--fondo-blanco); border-bottom: 2px solid var(--dorado); position: relative; z-index: 2; }
+    .monograma-wrapper { display:flex; justify-content:center; align-items:center; margin-bottom: .8rem; }
+    .monograma { position: relative; width: 175px; height: 175px; border: 3px solid var(--dorado); border-radius: 50%; display:flex; justify-content:center; align-items:center; font-size: 3.2rem; font-weight: 700; color: var(--verde); letter-spacing: 2px; background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.45)); box-shadow: var(--card-shadow); }
+    .fecha-monograma { position:absolute; bottom:-26px; font-size: 1rem; color:#666; }
+    h1 { font-size: 3.2rem; color: var(--verde); margin: .5rem 0 0; }
+    h2 { font-size: 2.1rem; font-weight: 400; color: #666; margin: .3rem 0 0; }
+    /* Section base */
+    section { max-width: 980px; margin: 2rem auto; padding: 1rem; text-align: center; background: var(--fondo-blanco); border-radius: 15px; box-shadow: var(--card-shadow); }
+    section h2 { color: var(--dorado); margin-top: 0; }
+    .btn { display: inline-block; margin: 1rem; padding: .8rem 1.6rem; border-radius: 28px; background: var(--verde); color:#fff; text-decoration:none; font-weight:700; cursor:pointer; border: none; transition: transform .15s ease, filter .2s ease; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.active { box-shadow: 0 0 12px var(--dorado); transform: translateY(-2px); }
+    input[type="text"], input[type="number"], select { font-family: 'Alex Brush', cursive; font-size: calc(var(--base-size) * 0.95); padding: .5rem .7rem; width: 240px; margin: .5rem 0; border-radius: 8px; border: 1px solid #ccc; text-align: center; background: rgba(255,255,255,0.95); }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    footer { text-align: center; padding: 2rem; font-size: 1.7rem; color: #555; background: var(--fondo-blanco); border-top: 1px solid rgba(0,0,0,0.04); }
+    /* Particles canvas behind everything */
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    /* Timeline */
+    .timeline { position: relative; margin: 2rem 0; }
+    .event { display:flex; align-items:center; gap: 1.2rem; margin: 2rem 0; opacity: 0; }
+    .event.left { flex-direction: row; transform: translateX(-60px); }
+    .event.right { flex-direction: row-reverse; transform: translateX(60px); }
+    .event.visible { opacity:1; transform: translateX(0); transition: opacity .9s cubic-bezier(.2,.9,.2,1), transform .9s cubic-bezier(.2,.9,.2,1); }
+    .event img { width: 220px; height:auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+    .event .text { max-width: 520px; margin-inline: auto; background: rgba(255,255,255,0.7); padding: 1rem; border-radius: 12px; }
+    .decorador { display:flex; align-items:center; justify-content:center; margin:1rem auto 1.6rem; }
+    .decorador div { flex:1; height:2px; background:var(--dorado); max-width:120px; }
+    .decorador span { margin:0 1rem; font-size:1.8rem; color:var(--dorado); }
+    /* Gallery / Swiper tweaks */
+    .swiper { width: 100%; height: auto; padding-bottom: 1rem; }
+    .swiper-slide { display:flex; align-items:center; justify-content:center; user-select:none; }
+    .swiper-slide img{ width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.18); transition: transform .55s cubic-bezier(.2,.9,.2,1), opacity .55s ease; opacity: .86; transform: scale(0.98); }
+    .swiper-slide-active img{ transform: scale(1.04); opacity: 1; }
+    .swiper-button-prev, .swiper-button-next{ color: var(--verde); }
+    /* Gifts as cards */
+    .gift-grid { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-top:.6rem; }
+    .gift-card { background:white; border:1px solid #eee; border-radius:14px; width:150px; padding:1rem; text-align:center; box-shadow:var(--card-shadow); transition: transform .22s ease, box-shadow .22s ease; cursor: pointer; }
+    .gift-card:hover{ transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .gift-card span{ font-size:2rem; display:block; margin-bottom:.3rem; }
+    .gift-card a{ text-decoration:none; color:var(--verde); font-weight:bold; }
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
+    .modal-content { background-color: var(--fondo-blanco); margin: 10% auto; padding: 20px; border: 1px solid var(--dorado); border-radius: 15px; width: 80%; max-width: 500px; text-align: center; position: relative; }
+    .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+    .close:hover { color: var(--verde); }
+    /* Audio control - OCULTO */
+    #audio-control { display: none; }
+    /* Countdown styles */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+    }
+    .countdown-number {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--verde);
+      background: rgba(255,255,255,0.8);
+      border-radius: 10px;
+      padding: 0.5rem;
+      min-width: 60px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .countdown-label {
+      font-size: 1rem;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+    /* Compact audio on small screens */
+    @media (max-width:480px){
+      #progress{ width:150px; }
+      #time{ font-size:0.85rem; min-width:60px; }
+      #audio-control { padding: 8px 10px; bottom: 12px; border-radius: 20px; }
+      .countdown-number {
+        font-size: 1.8rem;
+        min-width: 50px;
+      }
+      .countdown-item {
+        min-width: 60px;
+      }
+    }
+    /* Mobile timeline border */
+    @media (max-width:700px){
+      h1{ font-size: 2.45rem; }
+      h2{ font-size:1.7rem; }
+      .monograma{ width: 140px; height: 140px; font-size: 2.5rem; }
+      .event{ flex-direction: column !important; text-align:center; border-left: 3px solid var(--dorado); padding-left: 1rem; margin-left: 0.2rem; }
+      .event img{ width: 100%; max-width: 360px; }
+      .event .text{ max-width: 100%; }
+    }
+    /* Small UI helpers */
+    .small-muted { font-size:0.95rem; color:#666; }
+    .hidden { display:none !important; }
+    
+    /* Galería específica */
+    #galeria .swiper {
+      width: 100%;
+      max-width: 800px;
+      height: 500px;
+      margin: auto;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #galeria .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+:root{
+  --verde:#355e3b;
+  --dorado:#d4af37;
+  --fondo-blanco: rgba(255,255,255,0.88);
+  --base-size: 25px;
+  --card-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+/* Tu CSS existente */
+body {
+  font-family: 'Alex Brush', cursive;
+  font-size: var(--base-size);
+  line-height: 1.5;
+  margin: 0;
+  color: #333;
+  background: url('https://www.toptal.com/designers/subtlepatterns/uploads/marble.png') center/cover fixed no-repeat;
+  overflow-x: hidden;
+}
+
+:root{
+  --verde:#355e3b;
+  --dorado:#d4af37;
+  --fondo-blanco: rgba(255,255,255,0.88);
+  --base-size: 25px;
+  --card-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+/* Tu CSS existente */
+body {
+  font-family: 'Alex Brush', cursive;
+  font-size: var(--base-size);
+  line-height: 1.5;
+  margin: 0;
+  color: #333;
+  background: url('https://www.toptal.com/designers/subtlepatterns/uploads/marble.png') center/cover fixed no-repeat;
+  overflow-x: hidden;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Canvas particles -->
+    <canvas id="particles"></canvas>
+
+    <!-- Modal para información de regalos -->
+    <div id="giftModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Información de Regalos</h2>
+            <div id="modal-body">
+                <p>Aquí encontrarás la información para tu regalo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="reveal" role="banner" aria-label="Encabezado de la invitación">
+        <div class="monograma-wrapper">
+            <div class="monograma" aria-hidden="true"> L | S <div class="fecha-monograma">14.03.26</div> </div>
+        </div>
+        <h1 class="reveal">Lizbeth & Sergio</h1>
+        <h2 class="reveal">¡Nos casamos!<br>14 de marzo del 2026</h2>
+        
+        <!-- Cuenta regresiva -->
+        <div class="countdown reveal">
+            <div class="countdown-item">
+                <div id="dias" class="countdown-number">00</div>
+                <div class="countdown-label">Días</div>
+            </div>
+            <div class="countdown-item">
+                <div id="horas" class="countdown-number">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-item">
+                <div id="minutos" class="countdown-number">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-item">
+                <div id="segundos" class="countdown-number">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
+        </div>
+        
+        <div class="reveal" style="margin-top:1rem; display:flex; justify-content:center; flex-wrap:wrap; gap:0.8rem;">
+            <a class="btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Boda+Sergio+%26+Lizbeth&dates=20260314T170000/20260314T210000&details=¡Nos+casamos!+No+faltes&location=Blvd.+Mariano+Escobedo+Pte.+5102,+Complejo+la+Cima,+37353+León+de+los+Aldama,+Gto.&sf=true&output=xml" target="_blank" rel="noopener" aria-label="Agregar al calendario de Google"> Guardar fecha (Google Calendar) </a>
+            <a class="btn" href="data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ASUMMARY:Boda%20Sergio%20%26%20Lizbeth%0ADTSTART:20260314T170000%0ADTEND:20260314T210000%0ADESCRIPTION:%C2%A1Nos%20casamos!%20No%20faltes%0ALOCATION:Blvd.+Mariano+Escobedo+Pte.+5102,+Complejo+la+Cima,+37353+León+de+los+Aldama,+Gto.%0AEND:VEVENT%0AEND:VCALENDAR" download="boda_sergio_lizbeth.ics" aria-label="Descargar evento .ics"> Guardar fecha (Apple/Outlook) </a>
+        </div>
+    </header>
+
+    <!-- PADRES -->
+    <section id="padres" class="reveal" aria-labelledby="padres-title">
+        <h2 id="padres-title">Nuestros Padres</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">❤</span><div></div></div>
+        <p><strong>Parte del novio:</strong> </p> Ana Laura Hernández Pedroza </p>Sergio Guerrero Rangel</p>
+        <p><strong>Parte de la novia:</strong> </p>Arcelia Martinez Herrera  </p>Roberto Paniagua Belmonte</p>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia" class="reveal" aria-labelledby="historia-title">
+        <h2 id="historia-title">Nuestra historia</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">❤</span><div></div></div>
+        <div class="timeline">
+            <div class="event left" role="article">
+                <img src="primerencuentro.jpeg" alt="Primer encuentro: Sergio y Lizbeth sonriendo en un parque">
+                <div class="text"><h3>Cómo nos conocimos</h3><p>Nos conocimos en un Noviembre del 2016, empezamos a hablar y en menos de un mes nos hicimos novios, fue una Navidad muy especial para ambos...</p></div>
+            </div>
+            <div class="event right" role="article">
+                <img src="primeracita.jpeg" alt="Primera cita: café y risas">
+                <div class="text"><h3>Nuestra primera cita</h3><p>Un café y un pastel de chocolate, además de muchas sonrisas y la certeza de que algo grande estaba comenzando, fue uno de los mejores días que recordamos...</p></div>
+            </div>
+            <div class="event left" role="article">
+                <img src="primeraaventura.jpeg" alt="Viaje juntos: paisaje y maletas">
+                <div class="text"><h3>Un viaje inolvidable</h3><p>Compartimos aventuras por muchos lados y descubrimos que juntos todo es mejor...</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="reveal" aria-labelledby="galeria-title">
+        <h2 id="galeria-title">Nuestros recuerdos</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">❤</span><div></div></div>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="recuerdo1.jpeg" alt="Recuerdo 1: Sergio y Lizbeth en la playa"></div>
+                <div class="swiper-slide"><img src="recuerdo2.jpeg" alt="Recuerdo 2: Cena romántica"></div>
+                <div class="swiper-slide"><img src="recuerdo3.jpeg" alt="Recuerdo 3: Caminata en la ciudad"></div>
+                <div class="swiper-slide"><img src="https://placehold.co/600x400/d4af37/ffffff?text=Recuerdo+4" alt="Recuerdo 4: Celebración con amigos"></div>
+                <div class="swiper-slide"><img src="https://placehold.co/600x400/355e3b/ffffff?text=Recuerdo+5" alt="Recuerdo 5: Anochecer juntos"></div>
+                <div class="swiper-slide"><img src="https://placehold.co/600x400/d4af37/ffffff?text=Recuerdo+6" alt="Recuerdo 6: Abrazo en el campo"></div>
+            </div>
+            <div class="swiper-button-prev" aria-label="Anterior"></div>
+            <div class="swiper-button-next" aria-label="Siguiente"></div>
+            <div class="swiper-pagination" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ITINERARIO -->
+<section id="itinerario" class="reveal" aria-labelledby="itinerario-title">
+  <h2 id="itinerario-title">Itinerario</h2>
+  <div class="decorador"><div></div><span aria-hidden="true">❤</span><div></div></div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">18:00</div>
+      <div class="timeline-content">
+        <h3>Ceremonia religiosa</h3>
+        <p>Templo San Juan de Dios</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">19:00</div>
+      <div class="timeline-content">
+        <h3>Recepción</h3>
+        <p>Salón Verana</p>
+      </div>
+    </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="reveal" aria-labelledby="ubicacion-title">
+        <h2 id="ubicacion-title">Ubicación</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">📍</span><div></div></div>
+        <p>Haz clic en los botones para ver la ubicación en el mapa 👇</p>
+        <div style="display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-top:.6rem;">
+            <button class="btn active" id="btn-templo" aria-pressed="true">Templo San Juan de Dios</button>
+            <button class="btn" id="btn-salon" aria-pressed="false">Salón Verana</button>
+        </div>
+        <div style="margin-top:1rem; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.18);">
+            <iframe id="iframe-templo" src="https://www.google.com/maps?q=Plaza+Revolución+105,+San+Juan+de+Dios,+37004+León+de+los+Aldama,+Gto&output=embed" width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy" title="Mapa Templo San Juan de Dios"></iframe>
+            <iframe id="iframe-salon" src="https://www.google.com/maps?q=Blvd.+Mariano+Escobedo+Pte.+5102,+Complejo+la+Cima,+37353+León+de+los+Aldama,+Gto&output=embed" width="100%" height="380" style="border:0; display:none;" allowfullscreen="" loading="lazy" title="Mapa Salón Verana"></iframe>
+        </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section id="regalos" class="reveal">
+        <h2>Sección de regalos</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">❤</span><div></div></div>
+        <p>Haz clic en la tienda donde deseas obsequiar tu regalo:</p>
+        <div class="gift-grid">
+            <div class="gift-card" data-store="liverpool">
+                <span>🎁</span>
+                <div class="store-name">Liverpool</div>
+            </div>
+            <div class="gift-card" data-store="amazon">
+                <span>🛒</span>
+                <div class="store-name">Amazon</div>
+            </div>
+            <div class="gift-card" data-store="mercado-libre">
+                <span>🛍️</span>
+                <div class="store-name">Mercado Libre</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA -->
+    <section id="confirmacion" class="reveal" aria-labelledby="confirmacion-title">
+        <h2 id="confirmacion-title">Confirmar asistencia</h2>
+        <div class="decorador"><div></div><span aria-hidden="true">✉</span><div></div></div>
+        <form id="confirm-form" class="reveal" action="https://docs.google.com/forms/d/1I0-eVMblTgC4JD1tcK-AD1zS462B78FkUjiaPELcGC4/formResponse" method="post" target="hidden_iframe" aria-label="Formulario de confirmación de asistencia">
+            <label for="asistira">¿Asistirás?</label><br>
+            <select name="entry.871593674" id="asistira" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Si">Si</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <input type="text" name="entry.222248471" placeholder="Tu nombre" required><br>
+            <input type="number" name="entry.1227348897" id="num-personas" placeholder="Número de personas que asistirán" min="1" max="10" required><br>
+            <button type="submit" class="btn">Confirmar asistencia</button>
+        </form>
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    </section>
+
+    <!-- AUDIO - Ahora oculto -->
+    <audio id="audio" loop preload="auto">
+        <source src="golden.mp3" type="audio/mpeg">
+    </audio>
+    <div id="audio-control">
+        <button id="play-pause" aria-label="Reproducir / Pausar">&#9658;</button>
+        <input type="range" id="progress" value="0" min="0" max="100">
+        <div id="time">0:00 / 0:00</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="reveal">
+        <p>Con mucho cariño, hemos decidido que nuestra boda sea un evento solo para adultos.</p>
+        </p>Gracias por acompañarnos en este día tan especial.
+        
+        </p>¡Nos vemos en nuestra boda! ❤️</p>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM cargado - inicializando scripts');
+
+        // ===== CUENTA REGRESIVA =====
+        function updateCountdown() {
+            const weddingDate = new Date('2026-03-14T18:00:00'); // 14 de marzo de 2026 a las 6 PM
+            const now = new Date();
+            
+            const difference = weddingDate - now;
+            
+            if (difference <= 0) {
+                document.getElementById('dias').textContent = '00';
+                document.getElementById('horas').textContent = '00';
+                document.getElementById('minutos').textContent = '00';
+                document.getElementById('segundos').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('dias').textContent = days.toString().padStart(2, '0');
+            document.getElementById('horas').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutos').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('segundos').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Actualizar la cuenta regresiva inmediatamente y luego cada segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Inicializar Swiper (solo una vez)
+        const swiper = new Swiper('.swiper', {
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            keyboard: { enabled: true },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 12
+        });
+        console.log('Swiper inicializado');
+
+        // Reveal scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            for(const r of reveals){
+                const windowHeight = window.innerHeight;
+                const elementTop = r.getBoundingClientRect().top;
+                const revealPoint = 120;
+                if(elementTop < windowHeight - revealPoint){ 
+                    r.classList.add('visible'); 
+                }
+            }
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Ejecutar una vez al cargar
+
+        // Timeline
+        const events = document.querySelectorAll('.timeline .event');
+        const timelineOnScroll = () => {
+            for(const e of events){
+                const top = e.getBoundingClientRect().top;
+                if(top < window.innerHeight - 100){ 
+                    e.classList.add('visible'); 
+                }
+            }
+        };
+        window.addEventListener('scroll', timelineOnScroll);
+        timelineOnScroll(); // Ejecutar una vez al cargar
+
+        // Ubicaciones toggles
+        const btnTemplo = document.getElementById('btn-templo');
+        const btnSalon = document.getElementById('btn-salon');
+        const iframeTemplo = document.getElementById('iframe-templo');
+        const iframeSalon = document.getElementById('iframe-salon');
+        
+        if (btnTemplo && btnSalon) {
+            btnTemplo.addEventListener('click', () => {
+                iframeTemplo.style.display = 'block';
+                iframeSalon.style.display = 'none';
+                btnTemplo.classList.add('active'); 
+                btnSalon.classList.remove('active');
+                btnTemplo.setAttribute('aria-pressed', 'true'); 
+                btnSalon.setAttribute('aria-pressed', 'false');
+            });
+            
+            btnSalon.addEventListener('click', () => {
+                iframeTemplo.style.display = 'none';
+                iframeSalon.style.display = 'block';
+                btnSalon.classList.add('active'); 
+                btnTemplo.classList.remove('active');
+                btnSalon.setAttribute('aria-pressed', 'true'); 
+                btnTemplo.setAttribute('aria-pressed', 'false');
+            });
+        }
+
+        // Audio - Reproducción automática al cargar
+        const audio = document.getElementById('audio');
+        const btnPlay = document.getElementById('play-pause');
+        const progress = document.getElementById('progress');
+        const timeLabel = document.getElementById('time');
+        
+        // Función corregida para formatear tiempo
+        const formatTime = (t) => {
+            const minutes = Math.floor(t / 60);
+            const seconds = Math.floor(t % 60);
+            return minutes + ':' + String(seconds).padStart(2, '0');
+        };
+        
+        // Reproducir automáticamente al cargar la página
+        if (audio) {
+            // Intentar reproducir automáticamente
+            const playAudio = () => {
+                audio.play().then(() => {
+                    console.log('Audio reproduciéndose automáticamente');
+                    if (btnPlay) btnPlay.innerHTML = '❚❚';
+                }).catch(e => {
+                    console.log('No se pudo reproducir automáticamente:', e);
+                    // Si falla la reproducción automática, mostrar controles
+                    if (document.getElementById('audio-control')) {
+                        document.getElementById('audio-control').style.display = 'flex';
+                    }
+                });
+            };
+            
+            // Esperar a que el usuario interactúe con la página si es necesario
+            document.body.addEventListener('click', function bodyClick() {
+                playAudio();
+                document.body.removeEventListener('click', bodyClick);
+            }, { once: true });
+            
+            // También intentar reproducir directamente
+            playAudio();
+            
+            // Resto de funcionalidad de audio (por si se muestran los controles)
+            if (btnPlay) {
+                btnPlay.addEventListener('click', () => { 
+                    if(audio.paused){
+                        audio.play().catch(e => console.log('Error reproduciendo audio:', e)); 
+                        btnPlay.innerHTML = '❚❚';
+                    } else {
+                        audio.pause(); 
+                        btnPlay.innerHTML = '►';
+                    } 
+                });
+            }
+            
+            if (audio && progress) {
+                audio.addEventListener('timeupdate', () => {
+                    progress.value = (audio.currentTime / audio.duration) * 100 || 0;
+                    if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration || 0);
+                });
+                
+                progress.addEventListener('input', () => { 
+                    audio.currentTime = progress.value / 100 * audio.duration; 
+                });
+                
+                // Cargar metadatos del audio
+                audio.addEventListener('loadedmetadata', () => {
+                    if (timeLabel) timeLabel.textContent = '0:00 / ' + formatTime(audio.duration);
+                });
+            }
+        }
+
+        // Particles
+        const canvas = document.getElementById('particles');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            
+            let hearts = [];
+            
+            function random(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+            
+            function Heart() {
+                this.x = random(0, w);
+                this.y = random(0, h);
+                this.size = random(6, 14);
+                this.speed = random(0.6, 1.2);
+                this.angle = random(0, Math.PI * 2);
+            }
+            
+            Heart.prototype.update = function() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.angle) * 0.7;
+                this.angle += 0.02;
+                if(this.y < 0) this.y = h;
+                if(this.x > w) this.x = 0;
+                if(this.x < 0) this.x = w;
+            };
+            
+            Heart.prototype.draw = function() {
+                ctx.beginPath();
+                ctx.fillStyle = 'rgba(212,175,55,0.7)';
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            };
+            
+            for(let i = 0; i < 70; i++) {
+                hearts.push(new Heart());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                hearts.forEach(h => {
+                    h.update();
+                    h.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+        }
+
+        // Ocultar número de personas si selecciona "No"
+        const selectAsistira = document.getElementById('asistira');
+        const numPersonas = document.getElementById('num-personas');
+        
+        if (selectAsistira && numPersonas) {
+            selectAsistira.addEventListener('change', () => {
+                if(selectAsistira.value === 'No') {
+                    numPersonas.classList.add('hidden');
+                    numPersonas.required = false;
+                } else {
+                    numPersonas.classList.remove('hidden');
+                    numPersonas.required = true;
+                }
+            });
+        }
+
+        // Funcionalidad para la sección de regalos
+        const giftCards = document.querySelectorAll('.gift-card');
+        const modal = document.getElementById('giftModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeModal = document.querySelector('.close');
+        
+        // Información de cada tienda
+        const storeInfo = {
+            'liverpool': {
+                title: 'Liverpool',
+                content: '<p>Puedes encontrar nuestra lista de regalos en Liverpool con el número: <strong>12345678</strong></p><p>Visita cualquier tienda Liverpool o compra en línea.</p><a href="https://www.liverpool.com.mx" target="_blank" class="btn">Ir a Liverpool</a>'
+            },
+            'amazon': {
+                title: 'Amazon',
+                content: '<p>Nuestra lista de bodas en Amazon está disponible en el siguiente enlace:</p><p><a href="https://www.amazon.com.mx" target="_blank">https://www.amazon.com.mx/lista-boda-sergio-lizbeth</a></p><a href="https://www.amazon.com.mx" target="_blank" class="btn">Ir a Amazon</a>'
+            },
+            'mercado-libre': {
+                title: 'Mercado Libre',
+                content: '<p>Encuentra nuestros regalos preferidos en Mercado Libre:</p><p><a href="https://www.mercadolibre.com.mx" target="_blank">https://www.mercadolibre.com.mx/lista-boda</a></p><a href="https://www.mercadolibre.com.mx" target="_blank" class="btn">Ir a Mercado Libre</a>'
+            }
+        };
+        
+        // Agregar event listeners a las tarjetas de regalo
+        giftCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const store = card.getAttribute('data-store');
+                if (storeInfo[store]) {
+                    modalTitle.textContent = storeInfo[store].title;
+                    modalBody.innerHTML = storeInfo[store].content;
+                    modal.style.display = 'block';
+                }
+            });
+        });
+        
+        // Cerrar modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Manejo del formulario de confirmación
+        const confirmForm = document.getElementById('confirm-form');
+        if (confirmForm) {
+            confirmForm.addEventListener('submit', function(e) {
+                // No prevenir el comportamiento por defecto para que se envíe a Google Forms
+                // Mostrar mensaje de agradecimiento
+                setTimeout(() => {
+                    alert('¡Gracias por confirmar tu asistencia! Te esperamos en nuestra boda.');
+                    confirmForm.reset();
+                }, 500);
+            });
+        }
+
+        console.log('Todos los scripts inicializados correctamente');
+    });
+    </script>
+</body>
+</html>
